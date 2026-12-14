@@ -5,7 +5,7 @@ A mobile-first, single-page birthday love letter: a sealed envelope you tap open
 ## Personalise
 Edit the `CONFIG` block at the bottom of `index.html`:
 - `to` / `from`: the names written on the letter.
-- `photos`: drop images into `photos/` named `1.jpg` … `9.jpg`.
+- `photos`: image paths for the 9 frames (files live in `photos/`). Each photo has a tall crop and a square `-sq` crop.
   - 1–2: the little stamps on the first letter
   - 3–6: the photo-booth strip (shown in black & white)
   - 7–9: the "Only Us" polaroids
