@@ -184,7 +184,6 @@
     text-align: center; font-family: var(--script); line-height: .82;
     font-size: clamp(3.6rem, 17vw, 5rem);
   }
-  .cover-sub { position: absolute; left: 0; right: 0; top: 57%; text-align: center; font: 400 .95rem/1.5 var(--sans); letter-spacing: .04em; }
 
   .cover-seal {
     position: absolute; left: 50%; top: 70%; z-index: 5;
@@ -199,11 +198,6 @@
   }
   @keyframes pulse { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
 
-  .kiss { position: absolute; left: 6%; bottom: 13%; width: 130px; transform: rotate(-14deg); opacity: .6; mix-blend-mode: multiply; z-index: 2; }
-  .cover-foot { position: absolute; left: 22px; right: 22px; bottom: max(22px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; color: var(--red); z-index: 2; }
-  .cover-foot .t { font: 400 .76rem/1.4 var(--type); letter-spacing: .05em; }
-  .cover-foot .t:last-child { text-align: right; }
-  .cover-foot .mid { font: 600 1.25rem var(--hand); }
   .tap-hint { position: absolute; left: 0; right: 0; top: calc(70% + 62px); text-align: center; font: 600 1.15rem var(--hand); color: var(--red); z-index: 2; animation: bob 2.4s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(-4px); } }
 
@@ -263,7 +257,6 @@
      3. "WHOLE STORY" — the book page
      ========================================================= */
   .story { background: var(--wine); color: var(--cream); text-align: center; padding: 90px 26px 96px; }
-  .eyebrow { font: 400 .72rem var(--type); letter-spacing: .32em; text-transform: uppercase; opacity: .75; }
   .story .chapter { margin: 26px auto 0; max-width: 340px; font: italic 500 1.5rem/1.35 var(--serif); opacity: .8; }
   .story .chapter s { text-decoration-thickness: 2px; text-decoration-color: rgba(251, 243, 227, .6); }
   .story .whole { margin: 40px 0 0; font: 400 clamp(3.2rem, 15vw, 4.2rem)/.95 var(--script); }
@@ -284,7 +277,6 @@
   .trio .stamp-inner { aspect-ratio: 3 / 4; display: grid; place-content: center; text-align: center; background: #fff8f1; gap: 4px; padding: 6px; }
   .trio .ico { font-size: 1.7rem; line-height: 1; }
   .trio .lbl { font: 700 .56rem/1.3 var(--type); letter-spacing: .12em; text-transform: uppercase; }
-  .trio .num { font: 400 .55rem var(--type); opacity: .6; }
   .promise .tail { font: 400 1.4rem/1.35 var(--hand); text-align: center; margin: 42px auto 0; max-width: 340px; }
 
   /* =========================================================
@@ -355,8 +347,6 @@
   .pola:nth-child(1) { left: 20%; top: 0; --rot: -4deg; }
   .pola:nth-child(2) { right: 7%; top: 175px; --rot: 7deg; }
   .pola:nth-child(3) { left: 8%; top: 350px; --rot: -6deg; }
-  .onlyus .side { position: absolute; right: 20px; top: 420px; z-index: 3; width: 120px; text-align: right; font: 300 1.05rem/1.45 var(--sans); }
-  .onlyus .side b { font-weight: 600; }
   .onlyus .milestone { position: relative; z-index: 3; margin: 40px 26px 0; text-align: center; font: 400 1.45rem/1.35 var(--hand); }
 
   /* =========================================================
@@ -377,12 +367,11 @@
   @keyframes thunk { 0% { opacity: 0; transform: rotate(-8deg) scale(2.2); } 60% { opacity: .95; transform: rotate(-8deg) scale(.94); } 100% { opacity: .92; transform: rotate(-8deg) scale(1); } }
 
   /* =========================================================
-     9. HAPPINESS — kraft with kiss
+     9. HAPPINESS — kraft
      ========================================================= */
   .happy { background-color: var(--kraft); color: var(--red); padding: 90px 30px 110px; text-align: center; overflow: hidden; }
   .happy p { font: 400 1.6rem/1.38 var(--hand); margin: 0; position: relative; z-index: 2; }
   .happy .accent { display: block; font: 400 2.6rem/1.05 var(--script); margin-top: 14px; }
-  .happy .kiss2 { position: absolute; right: -10px; bottom: 16px; width: 150px; opacity: .5; transform: rotate(16deg); mix-blend-mode: multiply; }
   .happy .postmark2 { position: absolute; left: 14px; top: 22px; width: 96px; opacity: .55; transform: rotate(-12deg); }
 
   /* =========================================================
@@ -431,13 +420,6 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="heart" viewBox="0 0 24 22"><path d="M12 21.3 10.5 20C5.2 15.2 1.7 12 1.7 8.1 1.7 4.9 4.2 2.4 7.4 2.4c1.8 0 3.5.8 4.6 2.1 1.1-1.3 2.8-2.1 4.6-2.1 3.2 0 5.7 2.5 5.7 5.7 0 3.9-3.5 7.1-8.8 11.9L12 21.3Z"/></symbol>
-    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3"/></filter>
-    <symbol id="lips" viewBox="0 0 120 60">
-      <g filter="url(#rough)" fill="#c8323a">
-        <path d="M4 30 C18 10 34 6 48 14 C53 17 56 19 60 22 C64 19 67 17 72 14 C86 6 102 10 116 30 C96 29 80 31 60 30 C40 31 24 29 4 30Z"/>
-        <path d="M4 31 C24 34 44 33 60 33 C76 33 96 34 116 31 C104 50 84 57 60 56 C36 57 16 50 4 31Z" opacity=".9"/>
-      </g>
-    </symbol>
     <symbol id="postmark" viewBox="0 0 160 90">
       <g fill="none" stroke="#8f1a22" stroke-width="1.6">
         <circle cx="45" cy="45" r="40"/><circle cx="45" cy="45" r="27"/>
@@ -462,20 +444,17 @@
 
     <div class="env-pocket grain"></div>
 
-    <svg class="kiss" aria-hidden="true"><use href="#lips"/></svg>
-
     <div class="env-flap">
       <div class="face grain"></div>
       <div class="inner grain"></div>
       <div class="flap-content">
         <div class="addr">
-          <div>From:<br>Your lover<br>living in your heart<br><span data-today-short></span></div>
-          <div>To:<br>The best person<br>in the world</div>
+          <div>From:<br>Your better half<br>20.12.2026</div>
+          <div>To:<br>My half</div>
         </div>
         <svg class="postmark" aria-hidden="true"><use href="#postmark"/></svg>
         <div class="cover-stamp stamp"><div class="stamp-inner"><div>FOR<span>🎂</span>YOU</div></div></div>
         <div class="cover-title">Happy<br>Birthday</div>
-        <div class="cover-sub">a little letter that shows<br>how much I love you</div>
       </div>
     </div>
 
@@ -484,11 +463,6 @@
     </button>
     <div class="tap-hint" aria-hidden="true">tap the seal to open</div>
 
-    <div class="cover-foot">
-      <div class="t" data-today-long></div>
-      <div class="mid">my honest letter for you</div>
-      <div class="t">birthday<br>edition</div>
-    </div>
   </div>
 </div>
 
@@ -519,7 +493,6 @@
 
   <!-- ============ 3. THE WHOLE STORY ============ -->
   <section class="story">
-    <div class="eyebrow reveal">chapter one of forever</div>
     <p class="chapter reveal" style="--d:.1s">I don't want us to be just <s>a beautiful chapter</s> in each other's lives.</p>
     <p class="whole reveal drift" style="--d:.25s">I want us to be the whole story.</p>
     <div class="ornament reveal" style="--d:.4s">❦</div>
@@ -530,9 +503,9 @@
     <p class="lead reveal">Even when life gets difficult, I hope we <em>never</em> give up on each other.</p>
     <p class="lead reveal" style="margin-top:22px; --d:.1s">I hope we always remain each other's…</p>
     <div class="trio">
-      <div class="stamp reveal tilt-l" style="--d:.0s"><div class="stamp-inner"><div class="ico">💌</div><div class="lbl">favourite<br>person</div><div class="num">No. 01</div></div></div>
-      <div class="stamp reveal" style="--d:.15s"><div class="stamp-inner"><div class="ico">🏡</div><div class="lbl">safest<br>place</div><div class="num">No. 02</div></div></div>
-      <div class="stamp reveal tilt-r" style="--d:.3s"><div class="stamp-inner"><div class="ico">🫶</div><div class="lbl">biggest<br>comfort</div><div class="num">No. 03</div></div></div>
+      <div class="stamp reveal tilt-l" style="--d:.0s"><div class="stamp-inner"><div class="ico">💌</div><div class="lbl">favourite<br>person</div></div></div>
+      <div class="stamp reveal" style="--d:.15s"><div class="stamp-inner"><div class="ico">🏡</div><div class="lbl">safest<br>place</div></div></div>
+      <div class="stamp reveal tilt-r" style="--d:.3s"><div class="stamp-inner"><div class="ico">🫶</div><div class="lbl">biggest<br>comfort</div></div></div>
     </div>
   </section>
 
@@ -555,7 +528,6 @@
 
   <!-- ============ 6. JUST YOU ============ -->
   <section class="justyou grain">
-    <div class="eyebrow reveal" style="color:var(--red); text-align:center; margin-bottom:26px">P.S. — read this twice</div>
     <p class="ruled reveal">I don't want a <span class="strike">perfect relationship.</span><br>I just want <span class="big">YOU</span>,<br>with all your imperfections, and I want us to keep figuring things out together…</p>
   </section>
 
@@ -569,7 +541,6 @@
       <figure class="pola reveal tilt-r"><div class="photo" data-photo="6"><img alt="Us" /><div class="ph"><span><b>🎂</b></span></div></div><figcaption>every birthday</figcaption></figure>
       <figure class="pola reveal tilt-l"><div class="photo" data-photo="7"><img alt="Us" /><div class="ph"><span><b>🏆</b></span></div></div><figcaption>every little win</figcaption></figure>
       <figure class="pola reveal tilt-r"><div class="photo" data-photo="8"><img alt="Us" /><div class="ph"><span><b>🌱</b></span></div></div><figcaption>every new beginning</figcaption></figure>
-      <div class="side reveal">Every moment feels a little <b>brighter</b> when it's <b>just us</b></div>
     </div>
     <p class="milestone reveal">I want to celebrate not just your birthdays but every little milestone of your life.</p>
   </section>
@@ -586,7 +557,6 @@
   <section class="happy grain">
     <svg class="postmark2" aria-hidden="true"><use href="#postmark"/></svg>
     <p class="reveal">I wish you all the happiness in the world because<span class="accent">seeing you happy makes me happy</span></p>
-    <svg class="kiss2 drift-x" aria-hidden="true"><use href="#lips"/></svg>
   </section>
 
   <!-- ============ 10. FINALE ============ -->
@@ -622,14 +592,9 @@
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // names + today's date
+    // names
     $$("[data-to]").forEach(e => e.textContent = CONFIG.to);
     $$("[data-from]").forEach(e => e.textContent = CONFIG.from);
-    const d = new Date(), day = d.getDate();
-    const ord = (day % 10 === 1 && day !== 11) ? "st" : (day % 10 === 2 && day !== 12) ? "nd" : (day % 10 === 3 && day !== 13) ? "rd" : "th";
-    const mon = d.toLocaleString("en", { month: "short" }).toLowerCase();
-    $$("[data-today-long]").forEach(e => e.innerHTML = `${day}<sup>${ord}</sup> ${mon}<br>${d.getFullYear()}`);
-    $$("[data-today-short]").forEach(e => e.textContent = [day, d.getMonth() + 1, String(d.getFullYear()).slice(2)].map(n => String(n).padStart(2, "0")).join("-"));
 
     // photos: load if present, otherwise show the illustrated placeholder
     $$("[data-photo]").forEach(box => {
